@@ -523,7 +523,7 @@ if(savedTheme === 'dark') {
             <div class="setting-item">
                 <div class="setting-info">
                     <span class="setting-icon"><i data-lucide="moon"></i></span>
-                    <span>Qaranlıq Tema</span>
+                    <span>Tema</span>
                 </div>
                 <div class="toggle-switch" onclick="toggleTheme()">
                     <div class="toggle-thumb" id="themeThumb"><i data-lucide="moon"></i></div>
@@ -659,7 +659,7 @@ if (tgUser) {
     if (tgUser.photo_url) { localStorage.setItem(PROFILE_PIC_KEY, tgUser.photo_url); }
 }
 
-const userRefLink = `https://t.me/manatazbot?start=${userRefId}`;
+const userRefLink = `https://t.me/manatazbot?startapp=${userRefId}`;
 
 const BAL_KEY = `bal_manat_${userRefId}`;
 const COUNT_KEY = `cnt_manat_${userRefId}`;
@@ -1100,7 +1100,7 @@ methods.forEach(m=>{
     document.getElementById('methodsContainer').style.display='none'; 
     form.style.display='block';
     
-    details.placeholder = (type === 'bank') ? '16 rəqəmli kart nömrəsi' : '10 rəqəmli nömrə (Məs: 0501234567)';
+    details.placeholder = (type === 'bank') ? '16 rəqəmli kart nömrəsi' : '10 rəqəmli nömrə';
     details.value=''; amount.value=''; alertBox.style.display='none'; feeCalcBox.style.display='none';
   };
 });
@@ -1139,7 +1139,7 @@ document.getElementById('withdrawBtn').onclick=()=>{
   
   if(det.length !== reqLength){
       if(type === 'bank') showErr('Kart nömrəsi tam 16 rəqəm olmalıdır');
-      else showErr('Nömrə tam 10 rəqəm olmalıdır (Məs: 0501234567)');
+      else showErr('Nömrə tam 10 rəqəm olmalıdır');
       return;
   }
 
