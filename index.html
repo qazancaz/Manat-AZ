@@ -32,7 +32,7 @@ if (window.Telegram && window.Telegram.WebApp) {
   --text-light: #FFFFFF;
   --text-dark: #1F2937;
   --text-muted: #6B7280;
-  --accent: #EF4444; /* Qırmızı */
+  --accent: #EF4444; 
   --menu-bg: rgba(255, 255, 255, 0.95);
   --progress-bg: rgba(239, 68, 68, 0.1);
   --input-text: #1F2937; 
@@ -225,7 +225,7 @@ body.dark-theme .alert.success { background: rgba(34, 197, 94, 0.1); border-colo
 .history-status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 10px; background: rgba(245, 158, 11, 0.1); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.2); letter-spacing: 0.3px;}
 .history-empty { text-align: center; font-size: 14px; color: var(--text-muted); padding: 30px 20px; font-weight: 600; background: var(--input-bg); border-radius: 18px; border: 1px dashed var(--card-border);}
 
-/* YENİ TAM EKRAN LOADING EKRANI (Möhtəşəm ₼ Logosu ilə) */
+/* --- MÜKƏMMƏL YÜKLƏNMƏ EKRANI LOGOSU --- */
 #loadingScreen {
     position: fixed;
     top: 0; left: 0;
@@ -245,25 +245,38 @@ body.dark-theme .alert.success { background: rgba(34, 197, 94, 0.1); border-colo
 }
 
 .loader-logo-manat {
-    width: 90px;
-    height: 90px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--btn-gradient-start), var(--btn-gradient-end));
+    background: linear-gradient(145deg, #ff5f5f, #cc0000);
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 55px;
+    font-size: 65px;
     font-weight: 900;
-    color: #FFF;
-    margin-bottom: 30px;
-    animation: pulseLogo 2s infinite alternate cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 10px 30px var(--btn-shadow);
+    color: #FFFFFF;
+    margin-bottom: 35px;
+    animation: pulseLogoManat 2s infinite alternate cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 
+        0 15px 35px rgba(239, 68, 68, 0.5), 
+        inset 0 8px 15px rgba(255,255,255,0.4), 
+        inset 0 -8px 15px rgba(0,0,0,0.2);
+    border: 5px solid rgba(255, 255, 255, 0.8);
+    text-shadow: 2px 4px 8px rgba(0,0,0,0.3);
     z-index: 2;
 }
 
-@keyframes pulseLogo {
-    0% { transform: scale(1) translateY(0); box-shadow: 0 10px 30px var(--btn-shadow); }
-    100% { transform: scale(1.05) translateY(-5px); box-shadow: 0 20px 40px rgba(239, 68, 68, 0.6); }
+body.dark-theme .loader-logo-manat {
+    border-color: #262626;
+    box-shadow: 
+        0 15px 35px rgba(239, 68, 68, 0.4), 
+        inset 0 8px 15px rgba(255,255,255,0.2), 
+        inset 0 -8px 15px rgba(0,0,0,0.4);
+}
+
+@keyframes pulseLogoManat {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.05) translateY(-5px); box-shadow: 0 20px 50px rgba(239, 68, 68, 0.7), inset 0 8px 15px rgba(255,255,255,0.4), inset 0 -8px 15px rgba(0,0,0,0.2); }
 }
 
 .loader-title {
@@ -308,6 +321,13 @@ body.dark-theme #taskNotification {background: #FFFFFF; color: #0F172A; box-shad
 .share-btn-action.copy { background: var(--input-bg); color: var(--text-dark); border: 1.5px solid var(--card-border); box-shadow: none; }
 .share-btn-action.close-modal { background: transparent; color: var(--text-muted); box-shadow: none; margin-bottom: 0; margin-top: 10px; font-weight: 700;}
 .share-btn-action.close-modal:hover { color: var(--text-dark); }
+
+/* STATİSTİKA PƏNCƏRƏSİ ÜÇÜN XÜSUSİ STİLLƏR */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+.stat-box { background: var(--input-bg); border: 1.5px solid var(--card-border); padding: 20px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.stat-value { font-size: 24px; font-weight: 900; color: var(--text-dark); margin-bottom: 5px; }
+.stat-label { font-size: 12px; color: var(--text-muted); font-weight: 700; text-align: center; }
+
 </style>
 </head>
 <body id="body">
@@ -506,6 +526,10 @@ if(savedTheme === 'dark') {
                 </div>
             </div>
         </div>
+        
+        <button class="profile-btn" style="background:var(--input-bg); color:var(--text-dark); border:1.5px solid var(--card-border); box-shadow: none;" onclick="openStatsModal()">
+            <i data-lucide="bar-chart-2"></i> <span>Statistika</span>
+        </button>
 
         <button class="profile-btn btn-share" onclick="openShareModal()">
             <i data-lucide="user-plus"></i> <span>Dostlarını Dəvət Et</span>
@@ -555,13 +579,38 @@ if(savedTheme === 'dark') {
     </div>
 </div>
 
+<div class="modal-overlay" id="statsModalOverlay">
+    <div class="share-modal">
+        <div class="share-modal-title">Ümumi Statistika</div>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-value" id="statTotalAds">0</span>
+                <span class="stat-label">İzlənən Reklam</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value" id="statTotalTasks">0</span>
+                <span class="stat-label">Edilən Görəv</span>
+            </div>
+            <div class="stat-box" style="grid-column: span 2;">
+                <span class="stat-value" id="statTotalAdEarn" style="color: var(--accent);">0.000 ₼</span>
+                <span class="stat-label">Ümumi Reklam Qazancı</span>
+            </div>
+        </div>
+        
+        <button class="share-btn-action close-modal" onclick="closeStatsModal()">
+            <span>Bağla</span>
+        </button>
+    </div>
+</div>
+
 <script>
 lucide.createIcons();
 
-// Adsgram Quraşdırılması
+// Adsgram Quraşdırılması - YENİ ID: int-28332
 let adManager = null;
 if (window.Adsgram) {
-    adManager = window.Adsgram.init({ blockId: "int-28300" });
+    adManager = window.Adsgram.init({ blockId: "int-28332" });
 }
 
 function safeRemove(k){try{localStorage.removeItem(k);}catch(e){}}
@@ -615,6 +664,11 @@ const JOIN_COMMUNITY_KEY = `joined_manat_community_${userRefId}`;
 const REWARD_MSG_KEY = `rewardMsgExpire_manat_${userRefId}`;
 const HISTORY_KEY = `withdraw_history_manat_${userRefId}`;
 
+// ÜMUMİ STATİSTİKA AÇARLARI
+const TOTAL_ADS_KEY = `tot_ads_${userRefId}`;
+const TOTAL_TASKS_KEY = `tot_tasks_${userRefId}`;
+const TOTAL_AD_EARN_KEY = `tot_ad_earn_${userRefId}`;
+
 const REWARD_PER_AD = 0.002;
 const MAX_ADS_PER_DAY = 50;
 const TASK_REWARD = 0.10;
@@ -622,6 +676,17 @@ const MIN_WITHDRAW = 4;
 const FEE_PERCENT = 0.05;
 
 let withdrawHistory = safeGet(HISTORY_KEY, []);
+
+// Statistika Dəyişənləri
+let totalAdsAllTime = parseInt(safeGet(TOTAL_ADS_KEY, 0));
+let totalTasksAllTime = parseInt(safeGet(TOTAL_TASKS_KEY, 0));
+let totalAdEarnAllTime = parseFloat(safeGet(TOTAL_AD_EARN_KEY, 0.00));
+
+// Əvvəldən qeydiyyatdan keçib görəv edibsə köhnə datanı yoxla
+if (localStorage.getItem(JOIN_COMMUNITY_KEY) && totalTasksAllTime === 0) {
+    totalTasksAllTime = 1;
+    safeSet(TOTAL_TASKS_KEY, 1);
+}
 
 const shareMsgText = `💰 Mən artıq Manat AZ ilə qazanc əldə edirəm!
 
@@ -693,6 +758,23 @@ function openShareModal() {
 
 function closeShareModal() {
     const overlay = document.getElementById('shareModalOverlay');
+    overlay.classList.remove('show');
+    setTimeout(() => overlay.style.display = 'none', 300);
+}
+
+// STATİSTİKA MODAL FUNKSİYALARI
+function openStatsModal() {
+    document.getElementById('statTotalAds').textContent = totalAdsAllTime;
+    document.getElementById('statTotalTasks').textContent = totalTasksAllTime;
+    document.getElementById('statTotalAdEarn').textContent = totalAdEarnAllTime.toFixed(3) + ' ₼';
+    
+    const overlay = document.getElementById('statsModalOverlay');
+    overlay.style.display = 'flex';
+    setTimeout(() => overlay.classList.add('show'), 10);
+}
+
+function closeStatsModal() {
+    const overlay = document.getElementById('statsModalOverlay');
     overlay.classList.remove('show');
     setTimeout(() => overlay.style.display = 'none', 300);
 }
@@ -912,7 +994,8 @@ adBtn.onclick = async () => {
     
     try {
         if (!adManager && window.Adsgram) {
-            adManager = window.Adsgram.init({ blockId: "int-28300" });
+            // YENİ ID: int-28332
+            adManager = window.Adsgram.init({ blockId: "int-28332" });
         }
         
         if (adManager) {
@@ -931,6 +1014,13 @@ adBtn.onclick = async () => {
 
 function giveAdReward() {
     bal += REWARD_PER_AD; cnt++; 
+    
+    // STATİSTİKALARI YENİLƏ
+    totalAdsAllTime++;
+    totalAdEarnAllTime += REWARD_PER_AD;
+    safeSet(TOTAL_ADS_KEY, totalAdsAllTime);
+    safeSet(TOTAL_AD_EARN_KEY, totalAdEarnAllTime);
+    
     update(); 
     displayRewardMsg(`✅ <b>${REWARD_PER_AD} ₼</b> əlavə edildi!`);
     resetAdBtnState();
@@ -961,6 +1051,11 @@ if (joinBtn) {
         lucide.createIcons();
         setTimeout(() => {
             bal += TASK_REWARD; 
+            
+            // STATİSTİKANİ YENİLƏ
+            totalTasksAllTime++;
+            safeSet(TOTAL_TASKS_KEY, totalTasksAllTime);
+            
             safeSet(BAL_KEY, bal); localStorage.setItem(JOIN_COMMUNITY_KEY, '1'); update();
             showTaskNotification(`✅ Tapşırıq Tamamlandı! <b>${TASK_REWARD} ₼</b> əlavə edildi.`);
         }, 3000); 
